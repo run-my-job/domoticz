@@ -14,7 +14,7 @@ on:
       - edited
 jobs:
   echo_issue_comment:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     name: profanity check
     steps:
       - name: Checkout

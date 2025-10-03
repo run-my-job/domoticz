@@ -13,7 +13,7 @@ on:
       - '**.txt'
 
   # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+  workflow_dispatch: null
 
 env:
   PR_NR: ${{ github.event.pull_request.number }}
@@ -23,7 +23,7 @@ jobs:
   build:
     # The type of runner that the job will run on
     #runs-on: ubuntu-latest
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -123,12 +123,13 @@ jobs:
           shasum -a 256 package/domoticz_linux_x86_64.tgz > package/domoticz_linux_x86_64.tgz.sha256sum
           cp appversion.h.txt package/version_linux_x86_64.h
           cp History.txt package/history_linux_x86_64.txt
-      
+
       # Artifact upload
       - name: Upload artifacts
       # if: ${{ false }}
         uses: actions/upload-artifact@v4
         with:
-          name: domoticz_linux_x86_64-${{ github.event.pull_request.number }}-${{ github.run_number }}
+          name: domoticz_linux_x86_64-${{ github.event.pull_request.number 
+            }}-${{ github.run_number }}
           path: package/domoticz_linux_x86_64.tgz
           retention-days: 7
